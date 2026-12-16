@@ -27,6 +27,10 @@
   .busca{max-width:640px;margin:14px auto 4px;padding:0 14px}
   .busca input{width:100%;padding:13px 16px;border-radius:999px;border:2px solid #e3d3bd;font-size:1rem;background:#fff;outline:none}
   .busca input:focus{border-color:#a96a2e}
+  .categorias{max-width:1100px;margin:12px auto 2px;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .categorias button{border:2px solid #e3d3bd;background:#fff;color:#6b543f;padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:700;cursor:pointer}
+  .categorias button.ativa{background:#a96a2e;border-color:#a96a2e;color:#fff}
+  .cat{font-size:.72rem;font-weight:700;color:#a96a2e;text-transform:uppercase;letter-spacing:.02em}
   main{max-width:1100px;margin:0 auto;padding:14px 12px 90px}
   .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   @media(min-width:640px){.grade{grid-template-columns:repeat(3,1fr)}}
@@ -60,6 +64,8 @@
   <input id="busca" type="search" placeholder="🔎 Buscar achadinho... ex: bota, fone, kit">
 </div>
 
+<div id="categorias" class="categorias" aria-label="Categorias"></div>
+
 <main>
   <div id="grade" class="grade"></div>
   <div id="aviso" class="aviso">Carregando os achadinhos... ⏳</div>
@@ -73,17 +79,61 @@
 <script>
 const API = "https://inteligente-comunicacao-cf.meganovo724.workers.dev/vitrine";
 let produtos = [];
+let categoriaAtiva = "Todas";
 const grade = document.getElementById("grade");
 const aviso = document.getElementById("aviso");
+const categoriasEl = document.getElementById("categorias");
 
 function esc(s){const d=document.createElement("div");d.textContent=s||"";return d.innerHTML;}
+function normalizar(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+
+const CATEGORIAS = [
+  ["Cozinha", ["panela","frigideira","air fryer","airfryer","cafeteira","liquidificador","batedeira","forno","fogao","micro-ondas","microondas","faca","talher","prato","copo","garrafa termica","pote","tigela","escorredor","tabua","sanduicheira","torradeira","mixer","chaleira","utensilio","cozinha"]],
+  ["Beleza e cuidados", ["perfume","maquiagem","batom","shampoo","condicionador","creme","hidratante","protetor solar","skincare","serum","mascara facial","esmalte","cabelo","secador","chapinha","barbeador","depilador","sabonete","desodorante","escova de dente","beleza"]],
+  ["Casa", ["lencol","toalha","travesseiro","cobertor","edredom","cortina","tapete","luminaria","lampada","organizador","caixa organizadora","cabide","vassoura","aspirador","ventilador","umidificador","sofa","cadeira","mesa","estante","prateleira","quadro","decoracao","casa"]],
+  ["Eletrônicos", ["fone","celular","smartphone","carregador","cabo usb","caixa de som","smartwatch","relogio inteligente","teclado","mouse","notebook","tablet","tv","televisao","camera","drone","power bank","adaptador","controle","console","video game","eletronico"]],
+  ["Moda", ["camiseta","camisa","calca","vestido","saia","short","bermuda","tenis","sapato","sandalia","chinelo","bota","jaqueta","casaco","blusa","moletom","legging","pijama","bolsa","mochila","oculos","relogio","bijuteria","moda"]],
+  ["Esporte", ["bicicleta","haltere","peso","yoga","corrida","academia","bola","futebol","garrafa esportiva","luva de treino","faixa elastica","corda de pular","esporte","fitness","treino"]],
+  ["Infantil", ["bebe","crianca","infantil","brinquedo","fralda","mamadeira","chupeta","carrinho de bebe","pelucia","boneca","carrinho de brinquedo","escolar","mochila infantil"]],
+];
+
+function categoriaDe(titulo){
+  const t = " " + normalizar(titulo) + " ";
+  for(const [nome, palavras] of CATEGORIAS){
+    if(palavras.some(p=>t.includes(normalizar(p)))) return nome;
+  }
+  return "Outros";
+}
+
+function aplicarFiltros(){
+  const q = normalizar(document.getElementById("busca").value.trim());
+  let lista = produtos;
+  if(categoriaAtiva !== "Todas") lista = lista.filter(p=>p.categoria===categoriaAtiva);
+  if(q) lista = lista.filter(p=>normalizar(p.titulo).includes(q));
+  mostrar(lista);
+}
+
+function montarCategorias(){
+  const presentes = ["Todas", ...CATEGORIAS.map(c=>c[0]).filter(nome=>produtos.some(p=>p.categoria===nome))];
+  if(produtos.some(p=>p.categoria==="Outros")) presentes.push("Outros");
+  categoriasEl.innerHTML = "";
+  for(const nome of presentes){
+    const qtd = nome==="Todas" ? produtos.length : produtos.filter(p=>p.categoria===nome).length;
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent = nome + " (" + qtd + ")";
+    if(nome===categoriaAtiva) b.className="ativa";
+    b.addEventListener("click", ()=>{ categoriaAtiva=nome; montarCategorias(); aplicarFiltros(); });
+    categoriasEl.appendChild(b);
+  }
+}
 
 function mostrar(lista){
   grade.innerHTML = "";
   if(!lista.length){
     aviso.style.display="block";
     aviso.textContent = produtos.length
-      ? "Nenhum achadinho com esse nome por aqui. Tente outra palavra 🔎"
+      ? "Nenhum achadinho encontrado aqui. Tente outra categoria ou palavra 🔎"
       : "Ainda não tem achadinhos na vitrine. Volte daqui a pouco! 🛍️";
     return;
   }
@@ -94,7 +144,7 @@ function mostrar(lista){
       ? `<img src="${esc(p.foto)}" alt="${esc(p.titulo)}" loading="lazy" onerror="this.outerHTML='<div class=semfoto>🛍️</div>'">`
       : `<div class="semfoto">🛍️</div>`;
     card.innerHTML = foto +
-      `<div class="info"><h2>${esc(p.titulo)}</h2>` +
+      `<div class="info"><div class="cat">${esc(p.categoria)}</div><h2>${esc(p.titulo)}</h2>` +
       (p.preco ? `<div class="preco">${esc(p.preco)}</div>` : "") +
       (p.data ? `<div class="data">Postado em ${esc(p.data)}</div>` : "") +
       `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">👉 Ver oferta</a></div>`;
@@ -103,16 +153,14 @@ function mostrar(lista){
 }
 
 fetch(API).then(r=>r.json()).then(d=>{
-  produtos = (d && d.produtos) || [];
-  mostrar(produtos);
+  produtos = ((d && d.produtos) || []).map(p=>({...p, categoria: categoriaDe(p.titulo)}));
+  montarCategorias();
+  aplicarFiltros();
 }).catch(()=>{
   aviso.textContent = "Não consegui carregar os achadinhos agora. Atualize a página daqui a pouco 🙏";
 });
 
-document.getElementById("busca").addEventListener("input", e=>{
-  const q = e.target.value.trim().toLowerCase();
-  mostrar(q ? produtos.filter(p=>p.titulo.toLowerCase().includes(q)) : produtos);
-});
+document.getElementById("busca").addEventListener("input", aplicarFiltros);
 
 // contador de visitas da vitrine (separado do site principal)
 fetch("https://inteligente-comunicacao-cf.meganovo724.workers.dev/visita-site?local=vitrine").catch(()=>{});
