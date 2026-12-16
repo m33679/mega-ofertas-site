@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🛍️ Vitrine de Achadinhos — Mega Ofertas</title>
+<meta name="description" content="Achadinhos da Shopee e do Mercado Livre selecionados todos os dias. Foto, preço e link direto pra aproveitar.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f6f0e8;color:#2b1d12}
+  header{background:linear-gradient(135deg,#7a4a21,#a96a2e);color:#fff;padding:22px 16px 18px;text-align:center}
+  header h1{font-size:1.55rem;line-height:1.2}
+  header p{margin-top:6px;font-size:.95rem;opacity:.95}
+  .topo-links{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .topo-links a{background:rgba(255,255,255,.16);color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;border:1px solid rgba(255,255,255,.45)}
+  .busca{max-width:640px;margin:14px auto 4px;padding:0 14px}
+  .busca input{width:100%;padding:13px 16px;border-radius:999px;border:2px solid #e3d3bd;font-size:1rem;background:#fff;outline:none}
+  .busca input:focus{border-color:#a96a2e}
+  main{max-width:1100px;margin:0 auto;padding:14px 12px 90px}
+  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:640px){.grade{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:960px){.grade{grid-template-columns:repeat(4,1fr)}}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(90,55,25,.12);display:flex;flex-direction:column}
+  .card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#efe6d8;display:block}
+  .card .semfoto{width:100%;aspect-ratio:1/1;background:#efe6d8;display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .card .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h2{font-size:.92rem;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .preco{color:#b3541e;font-size:1.18rem;font-weight:800}
+  .data{font-size:.75rem;color:#8a7460}
+  .btn{margin-top:auto;display:block;text-align:center;background:#ee4d2d;color:#fff;text-decoration:none;font-weight:700;padding:11px 8px;border-radius:10px;font-size:.95rem}
+  .btn:active{transform:scale(.98)}
+  .aviso{text-align:center;padding:34px 18px;color:#6b543f;font-size:1rem;line-height:1.5}
+  footer{text-align:center;padding:22px 16px 34px;color:#6b543f;font-size:.9rem;line-height:1.6}
+  footer a{color:#a96a2e;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛍️ Vitrine de Achadinhos</h1>
+  <p>Ofertas selecionadas todos os dias, com link direto pra aproveitar 😍</p>
+  <div class="topo-links">
+    <a href="index.html">🌐 Nosso site</a>
+    <a href="https://t.me/+c6mPXrHdgptmNTAx">🎁 Grupo de ofertas</a>
+    <a href="https://t.me/comprasdeprodutos">📣 Divulga Produtos</a>
+  </div>
+</header>
+
+<div class="busca">
+  <input id="busca" type="search" placeholder="🔎 Buscar achadinho... ex: bota, fone, kit">
+</div>
+
+<main>
+  <div id="grade" class="grade"></div>
+  <div id="aviso" class="aviso">Carregando os achadinhos... ⏳</div>
+</main>
+
+<footer>
+  Preços e disponibilidade podem mudar na loja — confira ao clicar. 💛<br>
+  <a href="index.html">🌐 Conheça nossos bots e grupos</a>
+</footer>
+
+<script>
+const API = "https://inteligente-comunicacao-cf.meganovo724.workers.dev/vitrine";
+let produtos = [];
+const grade = document.getElementById("grade");
+const aviso = document.getElementById("aviso");
+
+function esc(s){const d=document.createElement("div");d.textContent=s||"";return d.innerHTML;}
+
+function mostrar(lista){
+  grade.innerHTML = "";
+  if(!lista.length){
+    aviso.style.display="block";
+    aviso.textContent = produtos.length
+      ? "Nenhum achadinho com esse nome por aqui. Tente outra palavra 🔎"
+      : "Ainda não tem achadinhos na vitrine. Volte daqui a pouco! 🛍️";
+    return;
+  }
+  aviso.style.display="none";
+  for(const p of lista){
+    const card=document.createElement("div"); card.className="card";
+    const foto = p.foto
+      ? `<img src="${esc(p.foto)}" alt="${esc(p.titulo)}" loading="lazy" onerror="this.outerHTML='<div class=semfoto>🛍️</div>'">`
+      : `<div class="semfoto">🛍️</div>`;
+    card.innerHTML = foto +
+      `<div class="info"><h2>${esc(p.titulo)}</h2>` +
+      (p.preco ? `<div class="preco">${esc(p.preco)}</div>` : "") +
+      (p.data ? `<div class="data">Postado em ${esc(p.data)}</div>` : "") +
+      `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">👉 Ver oferta</a></div>`;
+    grade.appendChild(card);
+  }
+}
+
+fetch(API).then(r=>r.json()).then(d=>{
+  produtos = (d && d.produtos) || [];
+  mostrar(produtos);
+}).catch(()=>{
+  aviso.textContent = "Não consegui carregar os achadinhos agora. Atualize a página daqui a pouco 🙏";
+});
+
+document.getElementById("busca").addEventListener("input", e=>{
+  const q = e.target.value.trim().toLowerCase();
+  mostrar(q ? produtos.filter(p=>p.titulo.toLowerCase().includes(q)) : produtos);
+});
+
+// contador de visitas da vitrine (separado do site principal)
+fetch("https://inteligente-comunicacao-cf.meganovo724.workers.dev/visita-site?local=vitrine").catch(()=>{});
+</script>
+</body>
+</html>
