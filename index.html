@@ -6,126 +6,124 @@
 <title>Mega Ofertas — Divulgação Profissional no Telegram</title>
 <meta name="description" content="Divulgue ofertas da Shopee e do Mercado Livre no Telegram com postagens profissionais: foto grande e bem visível, seu nome, texto com emojis e seu link de afiliado. Teste grátis por 2 dias!">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color:#2b2140; background:#fff9f2; line-height:1.55; }
-  header { background: linear-gradient(135deg,#ff7a18 0%,#ff2e63 55%,#7b2ff7 100%); color:#fff; text-align:center; padding:56px 20px 64px; }
-  header .emoji { font-size:56px; }
-  header h1 { font-size:clamp(28px,6vw,46px); line-height:1.15; margin:12px auto; max-width:760px; }
-  header p { font-size:clamp(16px,3.5vw,20px); max-width:640px; margin:0 auto 26px; opacity:.97; }
-  .cta { display:inline-block; background:#fff; color:#d81b60; font-weight:800; font-size:18px; padding:15px 32px; border-radius:999px; text-decoration:none; box-shadow:0 8px 24px rgba(0,0,0,.25); }
-  .cta:active { transform:scale(.98); }
-  section { max-width:960px; margin:0 auto; padding:48px 20px 8px; }
-  h2 { text-align:center; font-size:clamp(24px,5vw,34px); margin-bottom:10px; }
-  .sub { text-align:center; color:#6b5b8f; max-width:640px; margin:0 auto 30px; font-size:17px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
-  .card { background:#fff; border-radius:20px; padding:26px 22px; box-shadow:0 6px 22px rgba(90,40,160,.10); border-top:6px solid #ff7a18; }
-  .card:nth-child(2){border-top-color:#ff2e63}.card:nth-child(3){border-top-color:#7b2ff7}
-  .card:nth-child(4){border-top-color:#00b894}.card:nth-child(5){border-top-color:#0984e3}.card:nth-child(6){border-top-color:#fdcb6e}
-  .card .ico { font-size:38px; }
-  .card h3 { font-size:19px; margin:10px 0 6px; }
-  .card p { color:#55496e; font-size:15.5px; }
-  .passos { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; text-align:center; }
-  .passo { background:#f3ecff; border-radius:20px; padding:24px 18px; }
-  .passo .n { display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#ff7a18,#ff2e63); color:#fff; font-size:22px; font-weight:800; margin-bottom:10px; }
-  .passo p { font-size:15.5px; color:#443a5e; }
-  .planos { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; align-items:stretch; }
-  .plano { background:#fff; border-radius:22px; padding:28px 22px; text-align:center; box-shadow:0 6px 22px rgba(90,40,160,.12); }
-  .plano.destaque { background:linear-gradient(160deg,#7b2ff7,#ff2e63); color:#fff; transform:scale(1.03); }
-  .plano .dias { font-size:18px; font-weight:700; }
-  .plano .preco { font-size:42px; font-weight:900; margin:8px 0 2px; }
-  .plano .posts { font-size:15.5px; opacity:.9; }
-  .gratis { text-align:center; background:#e8fff6; border:2px dashed #00b894; border-radius:22px; padding:26px 20px; margin-bottom:22px; }
-  .gratis strong { font-size:24px; color:#00876a; }
-  .bots { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
-  .bot { background:#fff; border-radius:22px; padding:28px 22px; text-align:center; box-shadow:0 6px 22px rgba(90,40,160,.12); }
-  .bot .ico { font-size:44px; }
-  .bot h3 { font-size:20px; margin:10px 0 6px; }
-  .bot p { color:#55496e; font-size:15px; margin-bottom:18px; }
-  .btn { display:inline-block; background:linear-gradient(135deg,#229ed9,#1b7fb8); color:#fff; font-weight:800; font-size:16.5px; padding:13px 26px; border-radius:999px; text-decoration:none; }
-  .grupos { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
-  .grupo { background:linear-gradient(150deg,#fff3e0,#ffe3ec); border-radius:22px; padding:28px 22px; text-align:center; }
-  .grupo .ico { font-size:42px; }
-  .grupo h3 { font-size:19px; margin:10px 0 6px; }
-  .grupo p { color:#55496e; font-size:15px; margin-bottom:16px; }
-  .btn-off { display:inline-block; background:#cfc6e3; color:#5a4d7a; font-weight:700; font-size:15.5px; padding:12px 24px; border-radius:999px; }
-  footer { text-align:center; padding:44px 20px 54px; color:#6b5b8f; font-size:15px; }
-  footer .cta { background:linear-gradient(135deg,#ff7a18,#ff2e63); color:#fff; margin-bottom:20px; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#2b2140;background:#fff9f2;line-height:1.45;padding-bottom:76px}
+nav{position:sticky;top:0;z-index:10;background:rgba(43,33,64,.96);display:flex;justify-content:center;gap:6px;padding:10px 8px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.14)}
+header{background:linear-gradient(135deg,#ff7a18,#ff2e63 55%,#7b2ff7);color:#fff;text-align:center;padding:38px 18px 42px}
+header .emoji{font-size:42px}
+header h1{font-size:clamp(25px,6vw,42px);line-height:1.15;margin:10px auto;max-width:720px}
+header p{font-size:16px;max-width:600px;margin:0 auto 20px}
+.cta{display:inline-block;background:#fff;color:#d81b60;font-weight:800;font-size:16px;padding:13px 26px;border-radius:999px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+section{max-width:920px;margin:0 auto;padding:34px 16px 6px;scroll-margin-top:58px}
+h2{text-align:center;font-size:clamp(21px,5vw,30px);margin-bottom:6px}
+.sub{text-align:center;color:#6b5b8f;max-width:600px;margin:0 auto 20px;font-size:15px}
+.grid,.passos,.planos,.bots,.grupos{display:grid;gap:12px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.passos{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));text-align:center}
+.planos,.bots,.grupos{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card,.passo,.plano,.bot,.grupo{background:#fff;border-radius:16px;padding:18px 14px;box-shadow:0 4px 16px rgba(90,40,160,.09)}
+.card{border-top:5px solid #ff7a18}
+.card:nth-child(2){border-top-color:#ff2e63}.card:nth-child(3){border-top-color:#7b2ff7}
+.card:nth-child(4){border-top-color:#00b894}.card:nth-child(5){border-top-color:#0984e3}.card:nth-child(6){border-top-color:#f0b429}
+.ico{font-size:30px}
+h3{font-size:16px;margin:7px 0 4px}
+.card p,.bot p,.grupo p,.passo p{color:#55496e;font-size:14px}
+.passo{background:#f3ecff}
+.passo .n{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff7a18,#ff2e63);color:#fff;font-size:19px;font-weight:800;margin-bottom:8px}
+.gratis{text-align:center;background:#e8fff6;border:2px dashed #00b894;border-radius:16px;padding:18px 14px;margin-bottom:14px}
+.gratis strong{font-size:20px;color:#00876a}
+.plano{text-align:center}
+.plano.destaque{background:linear-gradient(160deg,#7b2ff7,#ff2e63);color:#fff}
+.plano .dias{font-weight:700}
+.plano .preco{font-size:34px;font-weight:900;margin:5px 0 1px}
+.plano .posts{font-size:14px;opacity:.92}
+.bot,.grupo{text-align:center}
+.grupo{background:linear-gradient(150deg,#fff3e0,#ffe3ec)}
+.bot p,.grupo p{margin-bottom:13px}
+.btn{display:inline-block;background:linear-gradient(135deg,#229ed9,#1b7fb8);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
+footer{text-align:center;padding:34px 18px 30px;color:#6b5b8f;font-size:14px}
+footer .cta{background:linear-gradient(135deg,#ff7a18,#ff2e63);color:#fff;margin-bottom:16px}
+footer a.site{color:#7b2ff7;font-weight:700;word-break:break-all}
+.flutuante{position:fixed;left:14px;right:14px;bottom:12px;z-index:10;text-align:center;background:linear-gradient(135deg,#00b894,#00876a);color:#fff;font-weight:900;font-size:16px;padding:14px;border-radius:999px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+@media(min-width:640px){.flutuante{left:auto;right:22px;padding:14px 26px}body{padding-bottom:0}}
 </style>
 </head>
 <body>
-
+<nav>
+<a href="#bots">🤖 Bots</a><a href="#planos">💰 Planos</a><a href="#grupos">👥 Grupos e canais</a>
+</nav>
 <header>
-  <div class="emoji">🛍️🚀</div>
-  <h1>Divulgue ofertas da Shopee e do Mercado Livre como um profissional!</h1>
-  <p>Cole o link do produto e o bot monta a postagem prontinha pra você: foto grande e bem visível, seu nome em destaque, texto criativo com emojis e o seu link de afiliado.</p>
-  <a class="cta" href="https://t.me/Papoclique_bot">🎁 Começar teste GRÁTIS de 2 dias</a>
+<div class="emoji">🛍️🚀</div>
+<h1>Divulgue ofertas da Shopee e do Mercado Livre como um profissional!</h1>
+<p>Cole o link do produto e o bot monta a postagem prontinha pra você: foto grande e bem visível, seu nome em destaque, texto criativo com emojis e o seu link de afiliado.</p>
+<a class="cta" href="https://t.me/Papoclique_bot">🎁 Começar teste GRÁTIS de 2 dias</a>
 </header>
 
 <section>
-  <h2>✨ O que o bot faz por você</h2>
-  <p class="sub">Você só cola o link. O resto, o bot capricha pra sua postagem chamar atenção no grupo.</p>
-  <div class="grid">
-    <div class="card"><div class="ico">📸</div><h3>Foto grande e bem visível</h3><p>A foto do produto sai grandona e bonita, com o nome de quem divulga em cima e a loja embaixo.</p></div>
-    <div class="card"><div class="ico">✍️</div><h3>Texto criativo com emojis</h3><p>Legenda em negrito, relacionada ao produto e sempre diferente — nunca repetida.</p></div>
-    <div class="card"><div class="ico">🔗</div><h3>Seu link de afiliado</h3><p>O link é sempre o seu, original, no texto e no botão de clicar. A comissão é sua!</p></div>
-    <div class="card"><div class="ico">🗓️</div><h3>Prepare o dia todo</h3><p>Monte várias postagens de uma vez e deixe o bot enviar nos horários certos.</p></div>
-    <div class="card"><div class="ico">⏰</div><h3>Agende suas postagens</h3><p>Escolha o horário e o bot posta sozinho, mesmo com você longe do celular.</p></div>
-    <div class="card"><div class="ico">⭐🎬</div><h3>Favoritos e vídeo</h3><p>Salve produtos favoritos, acompanhe queda de preço e poste vídeo do produto com texto criado pra você.</p></div>
-  </div>
+<h2>✨ O que o bot faz por você</h2>
+<p class="sub">Você só cola o link. O resto, o bot capricha pra sua postagem chamar atenção no grupo.</p>
+<div class="grid">
+<div class="card"><div class="ico">📸</div><h3>Foto grande e bem visível</h3><p>A foto do produto sai grandona e bonita, com o nome de quem divulga em cima e a loja embaixo.</p></div>
+<div class="card"><div class="ico">✍️</div><h3>Texto criativo com emojis</h3><p>Legenda em negrito, relacionada ao produto e sempre diferente — nunca repetida.</p></div>
+<div class="card"><div class="ico">🔗</div><h3>Seu link de afiliado</h3><p>O link é sempre o seu, original, no texto e no botão de clicar. A comissão é sua!</p></div>
+<div class="card"><div class="ico">🗓️</div><h3>Prepare o dia todo</h3><p>Monte várias postagens de uma vez e deixe o bot enviar nos horários certos.</p></div>
+<div class="card"><div class="ico">⏰</div><h3>Agende suas postagens</h3><p>Escolha o horário e o bot posta sozinho, mesmo com você longe do celular.</p></div>
+<div class="card"><div class="ico">⭐🎬</div><h3>Favoritos e vídeo</h3><p>Salve produtos favoritos, acompanhe queda de preço e poste vídeo do produto com texto criado pra você.</p></div>
+</div>
 </section>
 
 <section>
-  <h2>👣 Como funciona</h2>
-  <p class="sub">Simples assim, direto no Telegram, pelo celular.</p>
-  <div class="passos">
-    <div class="passo"><div class="n">1</div><p><strong>Entre no bot</strong> e peça seu teste grátis de 2 dias.</p></div>
-    <div class="passo"><div class="n">2</div><p><strong>Cole o link</strong> da Shopee ou do Mercado Livre.</p></div>
-    <div class="passo"><div class="n">3</div><p><strong>Confira a prévia</strong> da postagem prontinha.</p></div>
-    <div class="passo"><div class="n">4</div><p><strong>Envie pro seu grupo</strong> e veja o pessoal clicar! 🎉</p></div>
-  </div>
+<h2>👣 Como funciona</h2>
+<p class="sub">Simples assim, direto no Telegram, pelo celular.</p>
+<div class="passos">
+<div class="passo"><div class="n">1</div><p><strong>Entre no bot</strong> e peça seu teste grátis de 2 dias.</p></div>
+<div class="passo"><div class="n">2</div><p><strong>Cole o link</strong> da Shopee ou do Mercado Livre.</p></div>
+<div class="passo"><div class="n">3</div><p><strong>Confira a prévia</strong> da postagem prontinha.</p></div>
+<div class="passo"><div class="n">4</div><p><strong>Envie pro seu grupo</strong> e veja o pessoal clicar! 🎉</p></div>
+</div>
 </section>
 
-<section>
-  <h2>💰 Planos que cabem no bolso</h2>
-  <p class="sub">Comece de graça e só pague se gostar. Sem compromisso!</p>
-  <div class="gratis">
-    <strong>🎁 Teste GRÁTIS por 2 dias</strong>
-    <p>Conheça o bot, poste suas ofertas e veja o resultado antes de pagar qualquer coisa.</p>
-  </div>
-  <div class="planos">
-    <div class="plano"><div class="dias">10 dias</div><div class="preco">R$ 5,00</div><div class="posts">15 postagens por dia</div></div>
-    <div class="plano destaque"><div class="dias">20 dias ⭐</div><div class="preco">R$ 10,00</div><div class="posts">18 postagens por dia</div></div>
-    <div class="plano"><div class="dias">30 dias</div><div class="preco">R$ 12,00</div><div class="posts">20 postagens por dia</div></div>
-  </div>
+<section id="planos">
+<h2>💰 Planos que cabem no bolso</h2>
+<p class="sub">Comece de graça e só pague se gostar. Sem compromisso!</p>
+<div class="gratis"><strong>🎁 Teste GRÁTIS por 2 dias</strong><p>Conheça o bot, poste suas ofertas e veja o resultado antes de pagar qualquer coisa.</p></div>
+<div class="planos">
+<div class="plano"><div class="dias">10 dias</div><div class="preco">R$ 5,00</div><div class="posts">15 postagens por dia</div></div>
+<div class="plano destaque"><div class="dias">20 dias ⭐</div><div class="preco">R$ 10,00</div><div class="posts">18 postagens por dia</div></div>
+<div class="plano"><div class="dias">30 dias</div><div class="preco">R$ 12,00</div><div class="posts">20 postagens por dia</div></div>
+</div>
 </section>
 
-<section>
-  <h2>🤖 Escolha seu bot</h2>
-  <p class="sub">Toque no botão, entre no Telegram e toque em 🎬 VEJA COMO FUNCIONA O BOT pra assistir o vídeo curtinho que explica tudo.</p>
-  <div class="bots">
-    <div class="bot"><div class="ico">👑</div><h3>Mega Divulga Profissional</h3><p>Postagens profissionais com foto grande, seu nome em destaque e pagamento no Pix dentro do bot.</p><a class="btn" href="https://t.me/Papoclique_bot">Entrar no bot ✈️</a></div>
-    <div class="bot"><div class="ico">🎨</div><h3>Mega Muse Ofertas</h3><p>O mesmo capricho nas postagens, com visual próprio e texto criativo que nunca repete.</p><a class="btn" href="https://t.me/Ctanoautomatico_bot">Entrar no bot ✈️</a></div>
-    <div class="bot"><div class="ico">🔗</div><h3>Mega Divulga Links</h3><p>Perfeito pra quem divulga muitos links de achadinhos todo dia, com legenda mais longa.</p><a class="btn" href="https://t.me/Reimegaoferta_bot">Entrar no bot ✈️</a></div>
-  </div>
+<section id="bots">
+<h2>🤖 Escolha seu bot</h2>
+<p class="sub">Toque no botão, entre no Telegram e toque em 🎬 VEJA COMO FUNCIONA O BOT pra assistir o vídeo curtinho que explica tudo.</p>
+<div class="bots">
+<div class="bot"><div class="ico">👑</div><h3>Mega Divulga Profissional</h3><p>Postagens profissionais com foto grande, seu nome em destaque e pagamento no Pix dentro do bot.</p><a class="btn" href="https://t.me/Papoclique_bot">Entrar no bot ✈️</a></div>
+<div class="bot"><div class="ico">🎨</div><h3>Mega Muse Ofertas</h3><p>O mesmo capricho nas postagens, com visual próprio e texto criativo que nunca repete.</p><a class="btn" href="https://t.me/Ctanoautomatico_bot">Entrar no bot ✈️</a></div>
+<div class="bot"><div class="ico">🔗</div><h3>Mega Divulga Links</h3><p>Perfeito pra quem divulga muitos links de achadinhos todo dia, com legenda mais longa.</p><a class="btn" href="https://t.me/Reimegaoferta_bot">Entrar no bot ✈️</a></div>
+</div>
 </section>
 
-<section>
-  <h2>👥 Nossos grupos e canais no Telegram</h2>
-  <p class="sub">Grupos de achadinhos e divulgação gratuita, movimentados todos os dias.</p>
-  <div class="grupos">
-    <div class="grupo"><div class="ico">🎁</div><h3>MEGA OFERTAS DE ACHADINHOS</h3><p>Nosso grupo principal: ofertas, achadinhos e divulgação todos os dias.</p><a class="btn" href="https://t.me/+c6mPXrHdgptmNTAx">👉 ENTRAR NO GRUPO</a></div>
-    <div class="grupo"><div class="ico">📣</div><h3>DIVULGA PRODUTOS</h3><p>Grupo pra divulgar seus produtos e links gratuitamente.</p><a class="btn" href="https://t.me/comprasdeprodutos">👉 ENTRAR NO GRUPO</a></div>
-    <div class="grupo"><div class="ico">🛍️</div><h3>MEGA PROMO</h3><p>Mais um grupo de ofertas e achadinhos pra você aproveitar.</p><a class="btn" href="https://t.me/+QSaBnQvyajkzZTVh">👉 ENTRAR NO GRUPO</a></div>
-    <div class="grupo"><div class="ico">📺</div><h3>CANAL DE OFERTAS</h3><p>Nosso canal de ofertas e divulgações no Telegram.</p><a class="btn" href="https://t.me/CanalcomprasDivulgacoes">👉 ENTRAR NO CANAL</a></div>
-    <div class="grupo"><div class="ico">💡</div><h3>PRODUTOS E DICAS BÁSICAS</h3><p>Produtos e dicas básicas pra você aproveitar.</p><a class="btn" href="https://t.me/+pdz3PBZOM-ljYzlh">👉 ENTRAR NO CANAL</a></div>
-    <div class="grupo"><div class="ico">🚀</div><h3>PORTAL MEGA PROMOÇÕES</h3><p>Promoções e achadinhos pra você aproveitar todos os dias.</p><a class="btn" href="https://t.me/+Egopli5rBsxmMDUx">👉 ENTRAR NO CANAL</a></div>
-  </div>
+<section id="grupos">
+<h2>👥 Nossos grupos e canais no Telegram</h2>
+<p class="sub">Grupos de achadinhos e divulgação gratuita, movimentados todos os dias.</p>
+<div class="grupos">
+<div class="grupo"><div class="ico">🎁</div><h3>MEGA OFERTAS DE ACHADINHOS</h3><p>Nosso grupo principal: ofertas, achadinhos e divulgação todos os dias.</p><a class="btn" href="https://t.me/+c6mPXrHdgptmNTAx">👉 ENTRAR NO GRUPO</a></div>
+<div class="grupo"><div class="ico">📣</div><h3>DIVULGA PRODUTOS</h3><p>Grupo pra divulgar seus produtos e links gratuitamente.</p><a class="btn" href="https://t.me/comprasdeprodutos">👉 ENTRAR NO GRUPO</a></div>
+<div class="grupo"><div class="ico">🛍️</div><h3>MEGA PROMO</h3><p>Mais um grupo de ofertas e achadinhos pra você aproveitar.</p><a class="btn" href="https://t.me/+QSaBnQvyajkzZTVh">👉 ENTRAR NO GRUPO</a></div>
+<div class="grupo"><div class="ico">📺</div><h3>CANAL DE OFERTAS</h3><p>Nosso canal de ofertas e divulgações no Telegram.</p><a class="btn" href="https://t.me/CanalcomprasDivulgacoes">👉 ENTRAR NO CANAL</a></div>
+<div class="grupo"><div class="ico">💡</div><h3>PRODUTOS E DICAS BÁSICAS</h3><p>Produtos e dicas básicas pra você aproveitar.</p><a class="btn" href="https://t.me/+pdz3PBZOM-ljYzlh">👉 ENTRAR NO CANAL</a></div>
+<div class="grupo"><div class="ico">🚀</div><h3>PORTAL MEGA PROMOÇÕES</h3><p>Promoções e achadinhos pra você aproveitar todos os dias.</p><a class="btn" href="https://t.me/+Egopli5rBsxmMDUx">👉 ENTRAR NO CANAL</a></div>
+</div>
 </section>
 
 <footer>
-  <a class="cta" href="https://t.me/Papoclique_bot">🎁 Quero meu teste GRÁTIS</a>
-  <p>Feito com carinho pra quem divulga ofertas e quer postar bonito todos os dias. 💛</p>
+<a class="cta" href="https://t.me/Papoclique_bot">🎁 Quero meu teste GRÁTIS</a>
+<p>Feito com carinho pra quem divulga ofertas e quer postar bonito todos os dias. 💛</p>
+<p>🌐 <a class="site" href="https://m33679.github.io/mega-ofertas-site/">m33679.github.io/mega-ofertas-site</a></p>
 </footer>
-
+<a class="flutuante" href="https://t.me/Papoclique_bot">🎁 Teste GRÁTIS de 2 dias</a>
 </body>
 </html>
