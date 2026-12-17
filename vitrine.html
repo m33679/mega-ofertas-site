@@ -27,9 +27,18 @@
   .busca{max-width:640px;margin:14px auto 4px;padding:0 14px}
   .busca input{width:100%;padding:13px 16px;border-radius:999px;border:2px solid #e3d3bd;font-size:1rem;background:#fff;outline:none}
   .busca input:focus{border-color:#a96a2e}
-  .categorias{max-width:1100px;margin:12px auto 2px;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .filtro-titulo{max-width:1100px;margin:16px auto 0;padding:0 12px;text-align:center;font-weight:800;color:#6b543f;font-size:.95rem}
+  .lojas{max-width:1100px;margin:8px auto 2px;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .lojas button{border:2px solid #e3d3bd;background:#fff;color:#6b543f;padding:11px 18px;border-radius:999px;font-size:1rem;font-weight:800;cursor:pointer}
+  .lojas button.ativa{background:#a96a2e;border-color:#a96a2e;color:#fff}
+  .lojas button.ativa.shopee{background:#ee4d2d;border-color:#ee4d2d}
+  .lojas button.ativa.mercadolivre{background:#3483fa;border-color:#3483fa}
+  .categorias{max-width:1100px;margin:8px auto 2px;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
   .categorias button{border:2px solid #e3d3bd;background:#fff;color:#6b543f;padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:700;cursor:pointer}
   .categorias button.ativa{background:#a96a2e;border-color:#a96a2e;color:#fff}
+  .loja{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+  .loja.shopee{color:#ee4d2d}
+  .loja.mercadolivre{color:#3483fa}
   .cat{font-size:.72rem;font-weight:700;color:#a96a2e;text-transform:uppercase;letter-spacing:.02em}
   main{max-width:1100px;margin:0 auto;padding:14px 12px 90px}
   .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -43,6 +52,7 @@
   .preco{color:#b3541e;font-size:1.18rem;font-weight:800}
   .data{font-size:.75rem;color:#8a7460}
   .btn{margin-top:auto;display:block;text-align:center;background:#ee4d2d;color:#fff;text-decoration:none;font-weight:700;padding:11px 8px;border-radius:10px;font-size:.95rem}
+  .btn.mercadolivre{background:#3483fa}
   .btn:active{transform:scale(.98)}
   .aviso{text-align:center;padding:34px 18px;color:#6b543f;font-size:1rem;line-height:1.5}
   footer{text-align:center;padding:22px 16px 34px;color:#6b543f;font-size:.9rem;line-height:1.6}
@@ -64,6 +74,10 @@
   <input id="busca" type="search" placeholder="🔎 Buscar achadinho... ex: bota, fone, kit">
 </div>
 
+<div class="filtro-titulo">🏬 Escolha a loja:</div>
+<div id="lojas" class="lojas" aria-label="Lojas"></div>
+
+<div class="filtro-titulo">🗂️ Categoria do produto:</div>
 <div id="categorias" class="categorias" aria-label="Categorias"></div>
 
 <main>
@@ -80,9 +94,11 @@
 const API = "https://inteligente-comunicacao-cf.meganovo724.workers.dev/vitrine";
 let produtos = [];
 let categoriaAtiva = "Todas";
+let lojaAtiva = "Todas";
 const grade = document.getElementById("grade");
 const aviso = document.getElementById("aviso");
 const categoriasEl = document.getElementById("categorias");
+const lojasEl = document.getElementById("lojas");
 
 function esc(s){const d=document.createElement("div");d.textContent=s||"";return d.innerHTML;}
 function normalizar(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
@@ -105,20 +121,62 @@ function categoriaDe(titulo){
   return "Outros";
 }
 
+const LOJAS = [
+  ["Todas", "🏬 Todas as lojas"],
+  ["Shopee", "🛍️ Shopee"],
+  ["Mercado Livre", "🛒 Mercado Livre"],
+];
+
+function lojaDe(link){
+  const l = (link || "").toLowerCase();
+  if(l.includes("shopee")) return "Shopee";
+  if(l.includes("mercadolivre") || l.includes("mercadolibre") || l.includes("meli.la")) return "Mercado Livre";
+  return "";
+}
+
+function classeLoja(loja){
+  if(loja === "Shopee") return "shopee";
+  if(loja === "Mercado Livre") return "mercadolivre";
+  return "";
+}
+
+function produtosDaLojaAtiva(){
+  return lojaAtiva === "Todas" ? produtos : produtos.filter(p=>p.loja===lojaAtiva);
+}
+
+function montarLojas(){
+  lojasEl.innerHTML = "";
+  for(const [nome, rotulo] of LOJAS){
+    const qtd = nome==="Todas" ? produtos.length : produtos.filter(p=>p.loja===nome).length;
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent = rotulo + " (" + qtd + ")";
+    if(nome===lojaAtiva) b.className = ("ativa " + classeLoja(nome)).trim();
+    b.addEventListener("click", ()=>{
+      lojaAtiva=nome;
+      // se a categoria escolhida não existe nessa loja, volta pra Todas
+      if(categoriaAtiva !== "Todas" && !produtosDaLojaAtiva().some(p=>p.categoria===categoriaAtiva)) categoriaAtiva="Todas";
+      montarLojas(); montarCategorias(); aplicarFiltros();
+    });
+    lojasEl.appendChild(b);
+  }
+}
+
 function aplicarFiltros(){
   const q = normalizar(document.getElementById("busca").value.trim());
-  let lista = produtos;
+  let lista = produtosDaLojaAtiva();
   if(categoriaAtiva !== "Todas") lista = lista.filter(p=>p.categoria===categoriaAtiva);
   if(q) lista = lista.filter(p=>normalizar(p.titulo).includes(q));
   mostrar(lista);
 }
 
 function montarCategorias(){
-  const presentes = ["Todas", ...CATEGORIAS.map(c=>c[0]).filter(nome=>produtos.some(p=>p.categoria===nome))];
-  if(produtos.some(p=>p.categoria==="Outros")) presentes.push("Outros");
+  const base = produtosDaLojaAtiva();
+  const presentes = ["Todas", ...CATEGORIAS.map(c=>c[0]).filter(nome=>base.some(p=>p.categoria===nome))];
+  if(base.some(p=>p.categoria==="Outros")) presentes.push("Outros");
   categoriasEl.innerHTML = "";
   for(const nome of presentes){
-    const qtd = nome==="Todas" ? produtos.length : produtos.filter(p=>p.categoria===nome).length;
+    const qtd = nome==="Todas" ? base.length : base.filter(p=>p.categoria===nome).length;
     const b=document.createElement("button");
     b.type="button";
     b.textContent = nome + " (" + qtd + ")";
@@ -133,7 +191,7 @@ function mostrar(lista){
   if(!lista.length){
     aviso.style.display="block";
     aviso.textContent = produtos.length
-      ? "Nenhum achadinho encontrado aqui. Tente outra categoria ou palavra 🔎"
+      ? "Nenhum achadinho encontrado aqui. Tente outra loja, categoria ou palavra 🔎"
       : "Ainda não tem achadinhos na vitrine. Volte daqui a pouco! 🛍️";
     return;
   }
@@ -144,16 +202,19 @@ function mostrar(lista){
       ? `<img src="${esc(p.foto)}" alt="${esc(p.titulo)}" loading="lazy" onerror="this.outerHTML='<div class=semfoto>🛍️</div>'">`
       : `<div class="semfoto">🛍️</div>`;
     card.innerHTML = foto +
-      `<div class="info"><div class="cat">${esc(p.categoria)}</div><h2>${esc(p.titulo)}</h2>` +
+      `<div class="info">` +
+      (p.loja ? `<div class="loja ${classeLoja(p.loja)}">${p.loja==="Shopee" ? "🛍️" : "🛒"} ${esc(p.loja)}</div>` : "") +
+      `<div class="cat">${esc(p.categoria)}</div><h2>${esc(p.titulo)}</h2>` +
       (p.preco ? `<div class="preco">${esc(p.preco)}</div>` : "") +
       (p.data ? `<div class="data">Postado em ${esc(p.data)}</div>` : "") +
-      `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">👉 Ver oferta</a></div>`;
+      `<a class="btn ${classeLoja(p.loja)}" href="${esc(p.link)}" target="_blank" rel="noopener">👉 Ver oferta</a></div>`;
     grade.appendChild(card);
   }
 }
 
 fetch(API).then(r=>r.json()).then(d=>{
-  produtos = ((d && d.produtos) || []).map(p=>({...p, categoria: categoriaDe(p.titulo)}));
+  produtos = ((d && d.produtos) || []).map(p=>({...p, categoria: categoriaDe(p.titulo), loja: lojaDe(p.link)}));
+  montarLojas();
   montarCategorias();
   aplicarFiltros();
 }).catch(()=>{
